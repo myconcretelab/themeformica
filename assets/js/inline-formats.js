@@ -9,13 +9,13 @@
 	const formats = [
 		{
 			name: 'themeformica/inline-orange',
-			title: __( 'Formica - Surlignage orange', 'themeformica' ),
+			title: __( 'Formica - Surlignage · Accent 1', 'themeformica' ),
 			className: 'formica-inline-orange',
 			label: 'O',
 		},
 		{
 			name: 'themeformica/inline-mustard',
-			title: __( 'Formica - Surlignage moutarde', 'themeformica' ),
+			title: __( 'Formica - Surlignage · Accent 2', 'themeformica' ),
 			className: 'formica-inline-mustard',
 			label: 'M',
 		},
@@ -33,7 +33,7 @@
 		},
 		{
 			name: 'themeformica/inline-orange-text',
-			title: __( 'Formica - Texte orange', 'themeformica' ),
+			title: __( 'Formica - Texte · Accent 1', 'themeformica' ),
 			className: 'formica-inline-orange-text',
 			label: 'A',
 		},

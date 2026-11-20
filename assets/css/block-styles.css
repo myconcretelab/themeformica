@@ -1,19 +1,62 @@
+/* Shared by the site, the editor and the Formica Dates styles. */
 :root,
 .editor-styles-wrapper {
-	--formica-ink: #20231f;
-	--formica-green: #37453d;
-	--formica-cream: #f4ead7;
-	--formica-paper: #fff8e9;
-	--formica-orange: #ef5b2a;
-	--formica-red: #c63f2d;
-	--formica-mustard: #e3a82b;
-	--formica-plum: #4d2027;
+	--formica-base: var(--wp--preset--color--base, #fff);
+	--formica-ink: var(--wp--preset--color--contrast, #111);
+	--formica-primary: var(--wp--preset--color--accent-1, #ffee58);
+	--formica-secondary: var(--wp--preset--color--accent-2, #f6cff4);
+	--formica-feature: var(--wp--preset--color--accent-3, #503aa8);
+	--formica-detail: var(--wp--preset--color--accent-4, #686868);
+	--formica-surface: var(--wp--preset--color--accent-5, #fbfaf3);
+	--formica-rule: var(--wp--preset--color--accent-6, #1113);
+	--formica-on-primary: #000;
+	--formica-on-secondary: #000;
+	--formica-on-feature: #fff;
+	--formica-on-detail: #fff;
+	--formica-on-surface: #000;
+	--formica-on-photo: #fff;
 	--formica-shadow: 8px 8px 0 var(--formica-ink);
+	--formica-check: color-mix(in srgb, var(--formica-detail) 35%, var(--formica-rule));
+	--formica-vichy: linear-gradient(90deg, var(--formica-check) 50%, transparent 0),
+		linear-gradient(var(--formica-check) 50%, transparent 0);
 }
+
+@supports (color: color(from black xyz-d65 max(0, sign(.17913 - y)) y z)) {
+	:root,
+	.editor-styles-wrapper {
+		/* XYZ's y is relative luminance. At .17913, black and white offer equal contrast. */
+		--formica-white-if-dark: max(0, sign(.17913 - y));
+		--formica-on-primary: color(from var(--formica-primary) xyz-d65 calc(.9505 * var(--formica-white-if-dark)) var(--formica-white-if-dark) calc(1.089 * var(--formica-white-if-dark)));
+		--formica-on-secondary: color(from var(--formica-secondary) xyz-d65 calc(.9505 * var(--formica-white-if-dark)) var(--formica-white-if-dark) calc(1.089 * var(--formica-white-if-dark)));
+		--formica-on-feature: color(from var(--formica-feature) xyz-d65 calc(.9505 * var(--formica-white-if-dark)) var(--formica-white-if-dark) calc(1.089 * var(--formica-white-if-dark)));
+		--formica-on-detail: color(from var(--formica-detail) xyz-d65 calc(.9505 * var(--formica-white-if-dark)) var(--formica-white-if-dark) calc(1.089 * var(--formica-white-if-dark)));
+		--formica-on-surface: color(from var(--formica-surface) xyz-d65 calc(.9505 * var(--formica-white-if-dark)) var(--formica-white-if-dark) calc(1.089 * var(--formica-white-if-dark)));
+	}
+}
+
+.formica-header,
+.formica-mobile-menu nav {
+	background-color: var(--formica-base);
+	color: var(--formica-ink);
+}
+
+.formica-hero .wp-block-cover__background {
+	background: linear-gradient(90deg, rgb(0 0 0 / .65), rgb(0 0 0 / .12)) !important;
+	opacity: 1 !important;
+}
+
+.formica-hero .is-style-formica-kicker { color: var(--formica-on-photo); }
+.formica-ticker,
+.formica-quote { background-color: var(--formica-secondary); color: var(--formica-on-secondary); }
+.formica-programme,
+.formica-formats { background-color: var(--formica-surface); color: var(--formica-on-surface); }
+.formica-manifesto { background-color: var(--formica-feature); color: var(--formica-on-feature); }
+.formica-workshops { background-color: var(--formica-detail); color: var(--formica-on-detail); }
+.formica-footer { background-color: var(--formica-ink); color: var(--formica-base); }
 
 /* Titles */
 .wp-block-heading.is-style-formica-display {
-	color: var(--formica-paper);
+	color: var(--formica-on-photo);
 	font-family: Georgia, "Times New Roman", serif;
 	font-size: clamp(54px, 7vw, 112px);
 	font-weight: 800;
@@ -23,9 +66,9 @@
 }
 
 .wp-block-heading.is-style-formica-display mark {
-	background: var(--formica-orange);
+	background: var(--formica-primary);
 	box-decoration-break: clone;
-	color: var(--formica-paper);
+	color: var(--formica-on-primary);
 	padding: 0 .08em .07em;
 }
 
@@ -47,8 +90,10 @@
 }
 
 .wp-block-heading.is-style-formica-editorial em {
-	color: var(--formica-mustard);
+	color: inherit;
 	font-weight: 400;
+	text-decoration: underline var(--formica-secondary) .08em;
+	text-underline-offset: .12em;
 }
 
 .wp-block-heading.is-style-formica-card-title {
@@ -68,7 +113,7 @@
 }
 
 .wp-block-heading.is-style-formica-footer-title {
-	color: var(--formica-paper);
+	color: inherit;
 	font-family: Georgia, "Times New Roman", serif;
 	font-size: clamp(48px, 7vw, 96px);
 	font-weight: 800;
@@ -87,17 +132,17 @@
 }
 
 .formica-inline-orange {
-	background: var(--formica-orange);
-	color: var(--formica-paper);
+	background: var(--formica-primary);
+	color: var(--formica-on-primary);
 }
 
 .formica-inline-mustard {
-	background: var(--formica-mustard);
-	color: var(--formica-ink);
+	background: var(--formica-secondary);
+	color: var(--formica-on-secondary);
 }
 
 .formica-inline-handwritten {
-	color: var(--formica-red);
+	color: color-mix(in oklab, currentColor 80%, var(--formica-detail));
 	font-family: cursive;
 	font-style: italic;
 	font-weight: 700;
@@ -111,11 +156,11 @@
 }
 
 .formica-inline-orange-text {
-	color: var(--formica-orange);
+	color: color-mix(in oklab, currentColor 80%, var(--formica-primary));
 }
 
 .formica-inline-light-text {
-	color: var(--formica-paper);
+	color: var(--formica-on-photo);
 }
 
 .formica-format-icon {
@@ -132,12 +177,12 @@
 	padding: 2px 3px;
 }
 
-.formica-format-icon.formica-inline-orange { background: var(--formica-orange); color: #fff; }
-.formica-format-icon.formica-inline-mustard { background: var(--formica-mustard); color: var(--formica-ink); }
+.formica-format-icon.formica-inline-orange { background: var(--formica-primary); color: var(--formica-on-primary); }
+.formica-format-icon.formica-inline-mustard { background: var(--formica-secondary); color: var(--formica-on-secondary); }
 .formica-format-icon.formica-inline-handwritten { font-family: cursive; font-size: 12px; }
 .formica-format-icon.formica-inline-small-caps { font-size: 8px; letter-spacing: 0; }
-.formica-format-icon.formica-inline-orange-text { border-bottom: 3px solid var(--formica-orange); }
-.formica-format-icon.formica-inline-light-text { background: var(--formica-ink); color: var(--formica-paper); }
+.formica-format-icon.formica-inline-orange-text { border-bottom: 3px solid var(--formica-primary); }
+.formica-format-icon.formica-inline-light-text { background: var(--formica-ink); color: var(--formica-base); }
 
 /* Text */
 .wp-block-paragraph.is-style-formica-kicker,
@@ -150,14 +195,14 @@ p.is-style-formica-kicker {
 
 .wp-block-paragraph.is-style-formica-kicker::before,
 p.is-style-formica-kicker::before {
-	color: var(--formica-orange);
+	color: var(--formica-primary);
 	content: "✦";
 	margin-right: 10px;
 }
 
 .wp-block-paragraph.is-style-formica-lead-light,
 p.is-style-formica-lead-light {
-	color: var(--formica-paper);
+	color: var(--formica-on-photo);
 	font-size: clamp(18px, 2vw, 24px);
 	font-weight: 500;
 	line-height: 1.45;
@@ -172,7 +217,7 @@ p.is-style-formica-body-large {
 
 .wp-block-paragraph.is-style-formica-handwritten,
 p.is-style-formica-handwritten {
-	color: var(--formica-red);
+	color: color-mix(in oklab, currentColor 80%, var(--formica-detail));
 	font-family: cursive;
 	font-size: 22px;
 	font-weight: 700;
@@ -239,21 +284,25 @@ p.is-style-formica-location {
 	padding: 34px;
 }
 
-.is-style-formica-box-orange { background: var(--formica-orange); color: #fff; }
-.is-style-formica-box-mustard { background: var(--formica-mustard); color: var(--formica-ink); }
-.is-style-formica-box-green { background: var(--formica-green); color: #fff; }
-.is-style-formica-box-paper { background: var(--formica-cream); color: var(--formica-ink); }
-.is-style-formica-box-plum { background: var(--formica-plum); color: #fff; }
+.is-style-formica-box-orange { background: var(--formica-primary); color: var(--formica-on-primary); }
+.is-style-formica-box-mustard { background: var(--formica-secondary); color: var(--formica-on-secondary); }
+.is-style-formica-box-green { background: var(--formica-feature); color: var(--formica-on-feature); }
+.is-style-formica-box-paper { background: var(--formica-surface); color: var(--formica-on-surface); }
+.is-style-formica-box-plum { background: var(--formica-detail); color: var(--formica-on-detail); }
 .is-style-formica-box-vichy {
-	background: url("../images/formica-vichy.jpg") center / 120px auto;
-	color: var(--formica-ink);
+	background-color: var(--formica-surface);
+	background-image: var(--formica-vichy);
+	background-size: 24px 24px;
+	color: var(--formica-on-surface);
 }
 
-.wp-block-group.is-style-formica-row-orange { background: var(--formica-orange); color: #fff; }
-.wp-block-group.is-style-formica-row-green { background: var(--formica-green); color: #fff; }
-.wp-block-group.is-style-formica-row-paper { background: var(--formica-cream); color: var(--formica-ink); overflow: hidden; position: relative; }
+.wp-block-group.is-style-formica-row-orange { background: var(--formica-primary); color: var(--formica-on-primary); }
+.wp-block-group.is-style-formica-row-green { background: var(--formica-feature); color: var(--formica-on-feature); }
+.wp-block-group.is-style-formica-row-paper { background: var(--formica-surface); color: var(--formica-on-surface); overflow: hidden; position: relative; }
 .wp-block-group.is-style-formica-row-paper::after {
-	background: url("../images/formica-vichy.jpg") center / 96px auto;
+	background-color: var(--formica-surface);
+	background-image: var(--formica-vichy);
+	background-size: 16px 16px;
 	border-left: 3px solid var(--formica-ink);
 	content: "";
 	height: 100%;
@@ -264,10 +313,10 @@ p.is-style-formica-location {
 }
 
 .wp-block-group.is-style-formica-poster-box {
-	background: var(--formica-orange);
+	background: var(--formica-primary);
 	border: 3px solid var(--formica-ink);
-	box-shadow: 14px 14px 0 var(--formica-mustard);
-	color: #fff;
+	box-shadow: 14px 14px 0 var(--formica-secondary);
+	color: var(--formica-on-primary);
 	overflow: hidden;
 	padding: clamp(45px, 7vw, 100px);
 	position: relative;
@@ -275,7 +324,7 @@ p.is-style-formica-location {
 
 .wp-block-group.is-style-formica-poster-box::after {
 	border: 100px solid transparent;
-	border-right-color: var(--formica-paper);
+	border-right-color: var(--formica-surface);
 	content: "";
 	position: absolute;
 	right: -40px;
@@ -287,9 +336,9 @@ p.is-style-formica-location {
 .wp-block-button.is-style-formica-primary .wp-block-button__link,
 .wp-block-button.is-style-formica-outline-light .wp-block-button__link,
 .wp-block-button.is-style-formica-dark .wp-block-button__link {
-	border: 2px solid var(--formica-paper);
+	border: 2px solid currentColor;
 	border-radius: 0;
-	box-shadow: 5px 5px 0 var(--formica-paper);
+	box-shadow: 5px 5px 0 currentColor;
 	font-size: 14px;
 	font-weight: 800;
 	letter-spacing: .04em;
@@ -298,10 +347,15 @@ p.is-style-formica-location {
 	transition: .2s ease;
 }
 
-.wp-block-button.is-style-formica-primary .wp-block-button__link { background: var(--formica-orange); color: #fff; }
-.wp-block-button.is-style-formica-outline-light .wp-block-button__link { background: transparent; color: var(--formica-paper); }
-.wp-block-button.is-style-formica-dark .wp-block-button__link { background: var(--formica-ink); border-color: var(--formica-ink); color: #fff; }
+.wp-block-button.is-style-formica-primary .wp-block-button__link { background: var(--formica-primary); color: var(--formica-on-primary); }
+.wp-block-button.is-style-formica-outline-light .wp-block-button__link { background: transparent; color: var(--formica-on-photo); }
+.wp-block-button.is-style-formica-dark .wp-block-button__link { background: var(--formica-ink); border-color: var(--formica-ink); color: var(--formica-base); }
+.formica-hero .wp-block-button.is-style-formica-primary .wp-block-button__link {
+	border-color: var(--formica-on-photo);
+	box-shadow: 5px 5px 0 var(--formica-on-photo);
+}
 
+.formica-hero .wp-block-button.is-style-formica-primary .wp-block-button__link:hover,
 .wp-block-button.is-style-formica-primary .wp-block-button__link:hover,
 .wp-block-button.is-style-formica-outline-light .wp-block-button__link:hover,
 .wp-block-button.is-style-formica-dark .wp-block-button__link:hover {
@@ -322,7 +376,9 @@ p.is-style-formica-location {
 
 /* Images and quotes */
 .wp-block-image.is-style-formica-vichy-frame {
-	background: url("../images/formica-vichy.jpg") center / 150px auto;
+	background-color: var(--formica-surface);
+	background-image: var(--formica-vichy);
+	background-size: 30px 30px;
 	border: 3px solid var(--formica-ink);
 	box-shadow: 13px 15px 0 rgba(0,0,0,.23);
 	padding: 18px;
@@ -357,11 +413,12 @@ p.is-style-formica-location {
 }
 
 @media (max-width: 640px) {
+	.formica-hero .wp-block-cover__background { background: rgb(0 0 0 / .6) !important; }
 	.wp-block-heading.is-style-formica-display { font-size: 46px; }
 	.wp-block-heading.is-style-formica-section-title { font-size: 52px; }
 	.wp-block-heading.is-style-formica-workshop-title { font-size: 52px; }
 	.wp-block-heading.is-style-formica-footer-title { font-size: 48px; }
 	.wp-block-paragraph.is-style-formica-date strong,
 	p.is-style-formica-date strong { font-size: 48px; }
-	.wp-block-group.is-style-formica-poster-box { box-shadow: 8px 8px 0 var(--formica-mustard); padding: 45px 25px; }
+	.wp-block-group.is-style-formica-poster-box { box-shadow: 8px 8px 0 var(--formica-secondary); padding: 45px 25px; }
 }
